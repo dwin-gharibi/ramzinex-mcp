@@ -1,0 +1,38 @@
+# ramzinex-mcp with named instances behind a single process:
+#   - "personal": pre-issued api_token, read-only (enable_trading=false)
+#   - "bot":      api_key + secret login flow, trading=on (withdrawals off)
+#
+# Runs the streamable-http transport so the server is reachable over the
+# network. Put the credentials in a .env file (see .env.example) or your secret
+# manager; never commit real tokens/keys/secrets.
+#
+#   docker compose up --build
+#
+services:
+  ramzinex-mcp:
+    build: .
+    image: ramzinex-mcp:latest
+    command: ["--transport", "streamable-http", "--host", "0.0.0.0", "--port", "8000"]
+    env_file:
+      - .env
+    environment:
+      RAMZINEX__INSTANCES__PERSONAL__PUBLIC_BASE_URL: "https://publicapi.ramzinex.com"
+      RAMZINEX__INSTANCES__PERSONAL__PRIVATE_BASE_URL: "https://ramzinex.com"
+      RAMZINEX__INSTANCES__PERSONAL__API_TOKEN: "${PERSONAL_API_TOKEN:-}"
+      RAMZINEX__INSTANCES__PERSONAL__ENABLE_TRADING: "false"
+      RAMZINEX__INSTANCES__PERSONAL__ENABLE_WITHDRAWALS: "false"
+      RAMZINEX__INSTANCES__PERSONAL__ACCOUNT_CONTROL: "false"
+      RAMZINEX__INSTANCES__BOT__PUBLIC_BASE_URL: "https://publicapi.ramzinex.com"
+      RAMZINEX__INSTANCES__BOT__PRIVATE_BASE_URL: "https://ramzinex.com"
+      RAMZINEX__INSTANCES__BOT__API_KEY: "${BOT_API_KEY:-}"
+      RAMZINEX__INSTANCES__BOT__SECRET: "${BOT_SECRET:-}"
+      RAMZINEX__INSTANCES__BOT__SEND_X_API_KEY: "true"
+      RAMZINEX__INSTANCES__BOT__ENABLE_TRADING: "true"
+      RAMZINEX__INSTANCES__BOT__ENABLE_WITHDRAWALS: "false"
+      RAMZINEX__INSTANCES__BOT__ACCOUNT_CONTROL: "false"
+
+      RAMZINEX__DEFAULT_INSTANCE: "personal"
+      RAMZINEX__LOG_LEVEL: "INFO"
+    ports:
+      - "8000:8000"
+    restart: unless-stopped

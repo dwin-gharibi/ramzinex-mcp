@@ -1,0 +1,22 @@
+<svg width="960" height="240" viewBox="0 0 960 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="960" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0E1726"/>
+      <stop offset="1" stop-color="#1c2740"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="240" rx="24" fill="url(#bg)"/>
+
+  <!-- official Ramzinex gold mark on a dark badge -->
+  <g transform="translate(56,60)">
+    <rect width="120" height="120" rx="26" fill="#0B1320"/>
+    <g transform="translate(18,42) scale(1.6)">
+      <path d="M52 0L0 4.5787V30H15.76V13.1161L36.24 15.2146V30H52V0Z" fill="#FAA61A"/>
+    </g>
+  </g>
+
+  <!-- wordmark -->
+  <text x="220" y="112" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="56" font-weight="700" fill="#FFFFFF">ramzinex-mcp</text>
+  <text x="222" y="156" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="24" fill="#FAA61A">Ramzinex · Model Context Protocol server</text>
+  <text x="222" y="190" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" fill="#C9B98A">Market data · balances · orders · funds · safe, gated trading</text>
+</svg>

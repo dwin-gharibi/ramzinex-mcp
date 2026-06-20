@@ -1,0 +1,241 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "name": "io.github.ramzinex-mcp/ramzinex-mcp",
+  "description": "Self-hostable MCP server for the Ramzinex (رمزینکس) cryptocurrency exchange (unofficial). 42 endpoint tools + 3 meta tools, 4 prompts.",
+  "version": "0.3.0",
+  "homepage": "https://github.com/ramzinex-mcp/ramzinex-mcp",
+  "documentation": "https://ramzinex.com/exchange/apidocs",
+  "license": "MIT",
+  "runtime": "python",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "ramzinex-mcp",
+      "version": "0.3.0",
+      "transport": { "type": "stdio" }
+    }
+  ],
+  "command": "python",
+  "args": ["-m", "ramzinex_mcp"],
+  "env": [
+    {
+      "name": "RAMZINEX_API_TOKEN",
+      "description": "Pre-issued Ramzinex bearer token sent as 'Authorization2: Bearer <token>' on private endpoints (shorthand single-instance config). Wins over api_key+secret.",
+      "required": false,
+      "secret": true
+    },
+    {
+      "name": "RAMZINEX_API_KEY",
+      "description": "Ramzinex API key used (with RAMZINEX_SECRET) to obtain a bearer token via the getToken login flow; also sent as the 'x-api-key' header.",
+      "required": false,
+      "secret": true
+    },
+    {
+      "name": "RAMZINEX_SECRET",
+      "description": "Ramzinex API secret paired with RAMZINEX_API_KEY for the getToken login flow.",
+      "required": false,
+      "secret": true
+    },
+    {
+      "name": "RAMZINEX_AUTH_HEADER_NAME",
+      "description": "Header that carries the bearer token on private calls. Default 'Authorization2' (what the live API needs); set 'Authorization' for legacy mode.",
+      "default": "Authorization2",
+      "required": false
+    },
+    {
+      "name": "RAMZINEX_SEND_X_API_KEY",
+      "description": "Also send 'x-api-key: <api_key>' on private calls. Default true (the live API requires it).",
+      "default": "true",
+      "required": false
+    },
+    {
+      "name": "RAMZINEX_PUBLIC_BASE_URL",
+      "description": "Public (no-auth) API base URL.",
+      "default": "https://publicapi.ramzinex.com",
+      "required": false
+    },
+    {
+      "name": "RAMZINEX_PRIVATE_BASE_URL",
+      "description": "Private (Bearer) API base URL.",
+      "default": "https://ramzinex.com",
+      "required": false
+    },
+    {
+      "name": "RAMZINEX_API_VERSION",
+      "description": "API version segment for /exchange/api/{version}/exchange/... paths.",
+      "default": "v1.0",
+      "required": false
+    },
+    {
+      "name": "RAMZINEX_ENABLE_TRADING",
+      "description": "Allow order-placing tools (place/cancel orders). Default false.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "RAMZINEX_ENABLE_WITHDRAWALS",
+      "description": "Allow withdrawal tools (submit/confirm withdraw) and deposit-address allocation. Separate from trading. Default false.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "RAMZINEX_ACCOUNT_CONTROL",
+      "description": "Allow API-key access-management tools (editGeneralAccess / editPrivateAccess). Separate from trading/withdrawals. Default false.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "RAMZINEX_READ_ONLY",
+      "description": "Master switch: when true, forces enable_trading, enable_withdrawals AND account_control off. Default false.",
+      "default": "false",
+      "required": false
+    },
+    {
+      "name": "RAMZINEX_VERIFY_SSL",
+      "description": "Verify the TLS certificate of the API hosts. Default true.",
+      "default": "true",
+      "required": false
+    },
+    {
+      "name": "RAMZINEX_TIMEOUT",
+      "description": "Per-request timeout in seconds. Default 30.",
+      "default": "30",
+      "required": false
+    },
+    {
+      "name": "RAMZINEX_DEFAULT_INSTANCE",
+      "description": "Name of the instance used when a tool omits 'instance' (shorthand).",
+      "default": "default",
+      "required": false
+    },
+    {
+      "name": "RAMZINEX_LOG_LEVEL",
+      "description": "Logging level (DEBUG, INFO, WARNING, ...) (shorthand).",
+      "default": "INFO",
+      "required": false
+    },
+    {
+      "name": "RAMZINEX__DEFAULT_INSTANCE",
+      "description": "Name of the instance used when a tool omits 'instance'.",
+      "default": "default",
+      "required": false
+    },
+    {
+      "name": "RAMZINEX__INSTANCES__<NAME>__API_TOKEN",
+      "description": "Pre-issued bearer token for a named instance (nested multi-instance config).",
+      "required": false,
+      "secret": true
+    },
+    {
+      "name": "RAMZINEX__INSTANCES__<NAME>__API_KEY",
+      "description": "API key for a named instance's getToken login flow.",
+      "required": false,
+      "secret": true
+    },
+    {
+      "name": "RAMZINEX__INSTANCES__<NAME>__SECRET",
+      "description": "API secret for a named instance's getToken login flow.",
+      "required": false,
+      "secret": true
+    },
+    {
+      "name": "RAMZINEX__INSTANCES__<NAME>__AUTH_HEADER_NAME",
+      "description": "Per-instance bearer-token header name (default 'Authorization2'; 'Authorization' for legacy mode).",
+      "required": false
+    },
+    {
+      "name": "RAMZINEX__INSTANCES__<NAME>__SEND_X_API_KEY",
+      "description": "Per-instance flag to also send 'x-api-key' on private calls (default true).",
+      "required": false
+    },
+    {
+      "name": "RAMZINEX__INSTANCES__<NAME>__ENABLE_TRADING",
+      "description": "Per-instance trading switch for a named instance.",
+      "required": false
+    },
+    {
+      "name": "RAMZINEX__INSTANCES__<NAME>__ENABLE_WITHDRAWALS",
+      "description": "Per-instance withdrawals + address-allocation switch for a named instance.",
+      "required": false
+    },
+    {
+      "name": "RAMZINEX__INSTANCES__<NAME>__ACCOUNT_CONTROL",
+      "description": "Per-instance API-key access-management switch for a named instance.",
+      "required": false
+    },
+    {
+      "name": "RAMZINEX__INSTANCES__<NAME>__READ_ONLY",
+      "description": "Per-instance master switch forcing all three gates off.",
+      "required": false
+    },
+    {
+      "name": "RAMZINEX__INSTANCES__<NAME>__API_VERSION",
+      "description": "API version segment for a named instance.",
+      "required": false
+    },
+    {
+      "name": "RAMZINEX__INSTANCES__<NAME>__PRIVATE_BASE_URL",
+      "description": "Private base URL for a named instance.",
+      "required": false
+    },
+    {
+      "name": "RAMZINEX__LOG_LEVEL",
+      "description": "Logging level (DEBUG, INFO, WARNING, ...).",
+      "default": "INFO",
+      "required": false
+    }
+  ],
+  "tools": [
+    { "name": "ramzinex_get_pairs", "description": "List all market pairs with 24h financials (public)." },
+    { "name": "ramzinex_get_pair", "description": "Get a single market pair by id (public)." },
+    { "name": "ramzinex_get_orderbook", "description": "Get the buy/sell orderbook for a pair (public)." },
+    { "name": "ramzinex_get_all_orderbooks", "description": "Get orderbooks for all pairs (public)." },
+    { "name": "ramzinex_get_orderbook_buys", "description": "Get only the BUY side of a pair's orderbook (public)." },
+    { "name": "ramzinex_get_orderbook_sells", "description": "Get only the SELL side of a pair's orderbook (public)." },
+    { "name": "ramzinex_get_market_buy_price", "description": "Estimate buy price for a quote amount (amount2) (public)." },
+    { "name": "ramzinex_get_market_sell_price", "description": "Estimate sell price for a base amount (public)." },
+    { "name": "ramzinex_get_prices", "description": "Get the simple prices feed (public)." },
+    { "name": "ramzinex_get_currencies", "description": "List supported currencies (public)." },
+    { "name": "ramzinex_get_networks", "description": "List deposit/withdraw networks (public)." },
+    { "name": "ramzinex_authenticate", "description": "Run the api_key+secret getToken login flow and cache the token (never returns it)." },
+    { "name": "ramzinex_edit_general_access", "description": "Update account-wide API-key general access (gated by account_control)." },
+    { "name": "ramzinex_edit_private_access", "description": "Update per-key API access permissions (gated by account_control)." },
+    { "name": "ramzinex_get_orders", "description": "List my orders, filterable/paginated (private)." },
+    { "name": "ramzinex_get_order", "description": "Get one of my orders by id (Bearer)." },
+    { "name": "ramzinex_place_limit_order", "description": "Place a LIMIT order — REAL trade, gated by enable_trading (Bearer)." },
+    { "name": "ramzinex_place_market_order", "description": "Place a MARKET order — REAL trade, gated by enable_trading (Bearer)." },
+    { "name": "ramzinex_cancel_order", "description": "Cancel one of my orders — gated by enable_trading (Bearer)." },
+    { "name": "ramzinex_get_turnover", "description": "Get my trading turnover over N days (Bearer)." },
+    { "name": "ramzinex_get_funds", "description": "Full balance details for all currencies (Bearer)." },
+    { "name": "ramzinex_get_currency_fund", "description": "Balance details for one currency (Bearer)." },
+    { "name": "ramzinex_get_balance_summary", "description": "Balance summary (Bearer)." },
+    { "name": "ramzinex_get_total_balance", "description": "Total balance for one currency (Bearer)." },
+    { "name": "ramzinex_get_available_balance", "description": "Available balance for one currency (Bearer)." },
+    { "name": "ramzinex_get_in_orders_balance", "description": "In-orders (locked) balance for one currency (Bearer)." },
+    { "name": "ramzinex_get_rial_equivalent", "description": "Total account value in Iranian Rial (Bearer)." },
+    { "name": "ramzinex_get_usdt_equivalent", "description": "Total account value in USDT (Bearer)." },
+    { "name": "ramzinex_refresh_funds", "description": "Refresh/recompute balances (Bearer)." },
+    { "name": "ramzinex_get_addresses", "description": "Wallet addresses for given networks (private)." },
+    { "name": "ramzinex_allocate_address", "description": "Allocate/generate a deposit address — gated by enable_withdrawals; best-effort path (confirm against the Ramzinex panel/Postman)." },
+    { "name": "ramzinex_get_deposits", "description": "List my deposits, paginated (private)." },
+    { "name": "ramzinex_get_currency_deposits", "description": "List my deposits for one currency (Bearer)." },
+    { "name": "ramzinex_get_deposit", "description": "Get one deposit by id (Bearer)." },
+    { "name": "ramzinex_refresh_deposits", "description": "Refresh/re-scan deposits for one currency (Bearer; no funds moved)." },
+    { "name": "ramzinex_get_withdraws", "description": "List my withdrawals, paginated (Bearer)." },
+    { "name": "ramzinex_get_currency_withdraws", "description": "List my withdrawals for one currency (Bearer)." },
+    { "name": "ramzinex_get_withdraw", "description": "Get one withdrawal by id (Bearer)." },
+    { "name": "ramzinex_submit_withdraw", "description": "Submit a withdrawal — REAL funds, gated by enable_withdrawals (Bearer)." },
+    { "name": "ramzinex_confirm_withdraw", "description": "Confirm a withdrawal with 2FA codes — REAL funds, gated by enable_withdrawals (private)." },
+    { "name": "ramzinex_get_rewards", "description": "List reward/cashback entries (private; best-effort path — confirm against the Ramzinex panel/Postman)." },
+    { "name": "ramzinex_get_commissions", "description": "List commission/fee history (private; best-effort path — confirm against the Ramzinex panel/Postman)." },
+    { "name": "healthcheck", "description": "Check Ramzinex reachability via a lightweight public endpoint." },
+    { "name": "list_instances", "description": "List configured instances (base URLs, auth_header_name, has_credentials, enable_trading, enable_withdrawals, account_control, read_only) — never credential values." },
+    { "name": "ramzinex_docs", "description": "Offline documentation about Ramzinex and these tools." }
+  ],
+  "prompts": [
+    { "name": "market_overview", "description": "Pull pairs + an orderbook and summarize the market." },
+    { "name": "check_balances", "description": "Walk the funds/balance tools to report holdings." },
+    { "name": "place_trade_safely", "description": "Careful checklist before placing a REAL order (enable_trading-aware)." },
+    { "name": "portfolio_report", "description": "Combine funds + open orders + turnover into a report." }
+  ]
+}

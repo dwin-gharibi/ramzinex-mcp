@@ -1,0 +1,17 @@
+apiVersion: v2
+name: ramzinex-mcp
+description: A Helm chart for ramzinex-mcp, the (unofficial) MCP server for the Ramzinex (رمزینکس) cryptocurrency exchange.
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+keywords:
+  - mcp
+  - ramzinex
+  - cryptocurrency
+  - exchange
+  - trading
+home: https://github.com/ramzinex-mcp/ramzinex-mcp
+sources:
+  - https://github.com/ramzinex-mcp/ramzinex-mcp
+maintainers:
+  - name: ramzinex-mcp Contributors

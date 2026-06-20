@@ -1,0 +1,81 @@
+replicaCount: 2
+
+image:
+  repository: ghcr.io/ramzinex-mcp/ramzinex-mcp
+  tag: ""
+  pullPolicy: IfNotPresent
+
+imagePullSecrets: []
+nameOverride: ""
+fullnameOverride: ""
+
+args:
+  - "--transport"
+  - "streamable-http"
+  - "--host"
+  - "0.0.0.0"
+  - "--port"
+  - "8000"
+
+containerPort: 8000
+
+env:
+  RAMZINEX__DEFAULT_INSTANCE: "default"
+  RAMZINEX__LOG_LEVEL: "INFO"
+  RAMZINEX__INSTANCES__DEFAULT__PUBLIC_BASE_URL: "https://publicapi.ramzinex.com"
+  RAMZINEX__INSTANCES__DEFAULT__PRIVATE_BASE_URL: "https://ramzinex.com"
+  RAMZINEX__INSTANCES__DEFAULT__API_VERSION: "v1.0"
+  RAMZINEX__INSTANCES__DEFAULT__AUTH_HEADER_NAME: "Authorization2"
+  RAMZINEX__INSTANCES__DEFAULT__SEND_X_API_KEY: "true"
+  RAMZINEX__INSTANCES__DEFAULT__ENABLE_TRADING: "false"
+  RAMZINEX__INSTANCES__DEFAULT__ENABLE_WITHDRAWALS: "false"
+  RAMZINEX__INSTANCES__DEFAULT__ACCOUNT_CONTROL: "false"
+  RAMZINEX__INSTANCES__DEFAULT__READ_ONLY: "false"
+
+secrets:
+  RAMZINEX__INSTANCES__DEFAULT__API_TOKEN: ""
+  # RAMZINEX__INSTANCES__DEFAULT__API_KEY: ""
+  # RAMZINEX__INSTANCES__DEFAULT__SECRET: ""
+
+service:
+  type: ClusterIP
+  port: 80
+
+ingress:
+  enabled: false
+  className: nginx
+  annotations: {}
+  hosts:
+    - host: ramzinex-mcp.example.com
+      paths:
+        - path: /
+          pathType: Prefix
+  tls: []
+
+autoscaling:
+  enabled: false
+  minReplicas: 2
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 75
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 256Mi
+
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 10001
+
+securityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop: ["ALL"]
+
+nodeSelector: {}
+tolerations: []
+affinity: {}

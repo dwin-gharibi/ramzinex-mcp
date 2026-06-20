@@ -1,0 +1,34 @@
+ramzinex-mcp has been deployed.
+
+Release:   {{ .Release.Name }}
+Namespace: {{ .Release.Namespace }}
+Image:     {{ include "ramzinex-mcp.image" . }}
+
+The server runs the streamable-http transport on port {{ .Values.containerPort }}
+behind the Service "{{ include "ramzinex-mcp.fullname" . }}".
+
+1. Check the pods:
+
+   kubectl get pods -n {{ .Release.Namespace }} \
+     -l app.kubernetes.io/instance={{ .Release.Name }}
+
+2. Port-forward to reach it locally:
+
+   kubectl port-forward -n {{ .Release.Namespace }} \
+     svc/{{ include "ramzinex-mcp.fullname" . }} 8000:{{ .Values.service.port }}
+
+{{- if .Values.ingress.enabled }}
+
+3. Ingress is enabled at:
+{{- range .Values.ingress.hosts }}
+   http://{{ .host }}
+{{- end }}
+{{- end }}
+
+IMPORTANT:
+- Set your Ramzinex API token(s) via `secrets.*` (e.g.
+  --set-string secrets.RAMZINEX__INSTANCES__DEFAULT__API_TOKEN=...). Never commit
+  real tokens. The `list_instances` tool never returns token values.
+- Order placement/cancellation is gated by `enable_trading` (a ConfigMap value,
+  default "false"). Set RAMZINEX__INSTANCES__<NAME>__ENABLE_TRADING: "true" only
+  for accounts you intend to trade with.

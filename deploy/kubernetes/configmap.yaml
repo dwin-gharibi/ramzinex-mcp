@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ramzinex-mcp-config
+  namespace: ramzinex-mcp
+  labels:
+    app.kubernetes.io/name: ramzinex-mcp
+data:
+  RAMZINEX__DEFAULT_INSTANCE: "default"
+  RAMZINEX__LOG_LEVEL: "INFO"
+  RAMZINEX__INSTANCES__DEFAULT__PUBLIC_BASE_URL: "https://publicapi.ramzinex.com"
+  RAMZINEX__INSTANCES__DEFAULT__PRIVATE_BASE_URL: "https://ramzinex.com"
+  RAMZINEX__INSTANCES__DEFAULT__API_VERSION: "v1.0"
+  RAMZINEX__INSTANCES__DEFAULT__AUTH_HEADER_NAME: "Authorization2"
+  RAMZINEX__INSTANCES__DEFAULT__SEND_X_API_KEY: "true"
+  RAMZINEX__INSTANCES__DEFAULT__ENABLE_TRADING: "false"
+  RAMZINEX__INSTANCES__DEFAULT__ENABLE_WITHDRAWALS: "false"
+  RAMZINEX__INSTANCES__DEFAULT__ACCOUNT_CONTROL: "false"
+  RAMZINEX__INSTANCES__DEFAULT__READ_ONLY: "false"
